@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FC25 Hesap İlanı - Elit TOTY Kadro & Yüksek Coins!</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            margin: 0;
+            /* padding: 25px; Bu padding header ve footer'ın ekran kenarına yapışmasını engeller, sildim */
+            background-color: #f0f2f5;
+            color: #333;
+            display: flex;
+            flex-direction: column; /* İçeriği dikeyde düzenle */
+            min-height: 100vh;
+        }
+
+        /* GENEL HEADER VE FOOTER STILLERİ - Sizin sitenizden kopyalandı */
+        .header {
+            background-color: #2c3e50;
+            color: #fff;
+            padding: 25px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            flex-wrap: wrap;
+        }
+
+        .header .logo-container {
+            font-size: 2.2em;
+            font-weight: 700;
+            color: #fff;
+            text-decoration: none;
+            margin-right: 30px;
+            display: flex;
+            align-items: center;
+        }
+
+        .site-logo {
+            height: auto;
+            width: 150px;
+            vertical-align: middle;
+            margin-right: 10px;
+        }
+
+        .header .nav-links {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .header .nav-links li a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 1.25em;
+            transition: color 0.3s ease;
+            padding: 5px 0;
+            display: block;
+        }
+
+        .header .nav-links li a:hover {
+            color: #e67e22;
+        }
+
+        .footer {
+            background-color: #2c3e50;
+            color: #fff;
+            text-align: center;
+            padding: 20px;
+            font-size: 0.9em;
+            margin-top: auto; /* Footer'ı sayfanın en altına iter */
+        }
+
+        /* WHATSAPP SABİT BUTONU */
+        .whatsapp-fixed-button { /* Çakışmayı önlemek için farklı isim */
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: #25D366;
+            color: white;
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 2.2em;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            z-index: 1000;
+            text-decoration: none;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+
+        .whatsapp-fixed-button:hover {
+            background-color: #1DA851;
+            transform: scale(1.05);
+        }
+
+        /* İlana Özel Stiller */
+        .page-content-wrapper { /* Ana içeriği header/footer'dan ayırmak için */
+            flex-grow: 1; /* Ortadaki içeriğin esnemesini sağlar */
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 25px 0; /* Sayfanın sağ ve soluna boşluk vermek için */
+        }
+
+        .container {
+            background-color: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            padding: 40px;
+            width: 100%;
+            max-width: 1200px;
+            box-sizing: border-box;
+            margin: 0 25px; /* Konteynerin sağ ve sol boşluğu */
+        }
+
+        .ad-header {
+            text-align: center;
+            margin-bottom: 40px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 20px;
+        }
+
+        .ad-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2.8em;
+            color: #007bff;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .ad-subtitle {
+            font-size: 1.3em;
+            color: #555;
+            font-weight: 500;
+        }
+
+        .main-content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .gallery-price-area {
+            flex: 2;
+            min-width: 600px; /* Minimum genişlik vererek iki sütunlu yapıyı koru */
+        }
+
+        .image-gallery {
+            margin-bottom: 25px;
+        }
+
+        .main-image {
+            width: 100%;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            overflow: hidden;
+            margin-bottom: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .main-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+            max-height: 500px; /* Ana görsel için maksimum yükseklik */
+            object-fit: contain; /* Görselin tamamını göster */
+        }
+
+        .thumbnail-gallery {
+            display: flex;
+            gap: 10px;
+            overflow-x: auto; /* Yatay kaydırma */
+            padding-bottom: 5px; /* Kaydırma çubuğu için boşluk */
+            justify-content: center; /* Ortala */
+        }
+
+        .thumbnail-gallery img {
+            width: 120px;
+            height: 80px;
+            object-fit: cover;
+            border: 2px solid #ddd;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: border-color 0.2s ease, transform 0.2s ease;
+            flex-shrink: 0; /* Küçülmesini engelle */
+        }
+
+        .thumbnail-gallery img:hover,
+        .thumbnail-gallery img.active {
+            border-color: #007bff;
+            transform: translateY(-2px);
+        }
+
+        .ad-sidebar {
+            flex: 1;
+            min-width: 300px;
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .price-box {
+            background-color: #f8f9fa;
+            border: 1px solid #e9ecef;
+            border-radius: 8px;
+            padding: 25px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+
+        .price-label {
+            display: block;
+            font-size: 1.1em;
+            color: #6c757d;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .price-value {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 3em;
+            color: #28a745; /* Yeşil renk */
+            font-weight: 700;
+            margin-bottom: 5px;
+            display: block;
+        }
+
+        .price-note {
+            font-size: 0.9em;
+            color: #888;
+        }
+
+        .contact-box, .safety-tips, .detail-box {
+            background-color: #f8f9fa;
+            border: 1px solid #e9ecef;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+
+        .contact-box h3, .safety-tips h3, .detail-box h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.4em;
+            color: #007bff;
+            margin-top: 0;
+            margin-bottom: 18px;
+            border-bottom: 1px dashed #cfeefc;
+            padding-bottom: 10px;
+        }
+
+        .contact-info-text {
+            font-size: 0.95em;
+            color: #555;
+            margin-bottom: 20px;
+        }
+
+        .whatsapp-button {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #25D366; /* WhatsApp yeşili */
+            color: white;
+            padding: 12px 20px;
+            text-decoration: none;
+            border-radius: 50px;
+            font-size: 1.1em;
+            font-weight: 600;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            margin-bottom: 15px;
+        }
+
+        .whatsapp-button:hover {
+            background-color: #1DA851;
+            transform: translateY(-2px);
+        }
+
+        .whatsapp-button i {
+            margin-right: 10px;
+            font-size: 1.3em;
+        }
+
+        .contact-detail {
+            font-size: 0.95em;
+            color: #444;
+            margin-bottom: 8px;
+        }
+
+        .contact-detail i {
+            margin-right: 8px;
+            color: #007bff;
+        }
+
+        .contact-detail a, .contact-detail .discord-tag {
+            color: #007bff;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .contact-detail a:hover {
+            text-decoration: underline;
+        }
+
+        .safety-tips ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .safety-tips li {
+            font-size: 0.9em;
+            margin-bottom: 8px;
+            color: #555;
+            display: flex;
+            align-items: flex-start;
+        }
+
+        .safety-tips li i {
+            color: #ffc107; /* Sarı uyarı ikonu */
+            margin-right: 10px;
+            font-size: 1.1em;
+            margin-top: 3px;
+        }
+
+        .ad-details-section {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .detail-box p {
+            font-size: 1em;
+            line-height: 1.7;
+            color: #444;
+            margin-bottom: 15px;
+        }
+
+        .detail-box p:last-child {
+            margin-bottom: 0;
+        }
+
+        .detail-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 10px;
+        }
+
+        .detail-list li {
+            background-color: #e9f7fe;
+            border: 1px solid #b3e0ff;
+            border-radius: 6px;
+            padding: 10px 15px;
+            font-size: 0.95em;
+            color: #0056b3;
+            display: flex;
+            align-items: center;
+        }
+
+        .detail-list li strong {
+            color: #000;
+            margin-right: 8px;
+        }
+
+        .feature-grid {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .feature-grid li {
+            background-color: #f4fcf7;
+            border: 1px solid #d4edda;
+            border-radius: 6px;
+            padding: 12px 18px;
+            margin-bottom: 10px;
+            font-size: 1em;
+            color: #28a745;
+            display: flex;
+            align-items: flex-start;
+        }
+
+        .feature-grid li i {
+            color: #28a745;
+            margin-right: 10px;
+            font-size: 1.2em;
+            margin-top: 2px;
+        }
+
+        .feature-grid li ul {
+            list-style: disc;
+            padding-left: 20px;
+            margin-top: 5px;
+            margin-bottom: 0;
+            font-size: 0.95em;
+            color: #333;
+        }
+
+        .feature-grid li ul li {
+            background: none;
+            border: none;
+            padding: 2px 0;
+            margin-bottom: 0;
+            box-shadow: none;
+        }
+
+        /* Responsive Düzenlemeler */
+        @media (max-width: 992px) {
+            .container {
+                padding: 30px;
+            }
+            .ad-title {
+                font-size: 2.2em;
+            }
+            .ad-subtitle {
+                font-size: 1.1em;
+            }
+            .main-content {
+                flex-direction: column; /* Tek sütun */
+            }
+            .gallery-price-area, .ad-sidebar {
+                min-width: unset; /* Minimum genişliği kaldır */
+                width: 100%;
+            }
+            .price-value {
+                font-size: 2.5em;
+            }
+            .detail-list {
+                grid-template-columns: 1fr; /* Tek sütun */
+            }
+            /* Header Responsive */
+            .header {
+                padding: 15px 20px;
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .header .logo-container {
+                font-size: 1.8em;
+                margin-bottom: 15px;
+            }
+            .site-logo {
+                width: 120px;
+            }
+            .header .nav-links {
+                flex-direction: column;
+                gap: 10px;
+                width: 100%;
+                align-items: flex-start;
+            }
+            .header .nav-links li a {
+                font-size: 1.1em;
+                padding: 8px 0;
+            }
+            .whatsapp-fixed-button {
+                width: 50px;
+                height: 50px;
+                font-size: 1.8em;
+                bottom: 20px;
+                right: 20px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .page-content-wrapper {
+                padding: 15px 0;
+            }
+            .container {
+                margin: 0 15px;
+                padding: 20px;
+            }
+            .ad-title {
+                font-size: 1.8em;
+            }
+            .ad-subtitle {
+                font-size: 1em;
+            }
+            .thumbnail-gallery {
+                justify-content: flex-start; /* Kaydırma çubuğu için sola hizala */
+            }
+            .thumbnail-gallery img {
+                width: 100px;
+                height: 70px;
+            }
+            .whatsapp-button {
+                font-size: 1em;
+                padding: 10px 15px;
+            }
+            .whatsapp-button i {
+                font-size: 1.1em;
+            }
+            /* Header Responsive */
+            .header {
+                padding: 10px 15px;
+            }
+            .header .logo-container {
+                font-size: 1.5em;
+            }
+            .site-logo {
+                width: 100px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <a href="index.html" class="logo-container"> 
+            <img src="images/logo1.png" alt="FC25 Coin Store Logo" class="site-logo"> FifaCoinsFabrikasi.com
+        </a>
+        <nav>
+            <ul class="nav-links">
+             <li><a href="index.html">Anasayfa</a></li>
+            <li><a href="hesapsatis.html">Hesap&Kadro Satın al</a></li>
+            <li><a href="nasil-calisir.html">Nasıl Çalışır?</a></li>
+            <li><a href="platformlar.html">Platformlar</a></li>
+            <li><a href="odeme-yontemleri.html">Ödeme Yöntemleri</a></li>
+            <li><a href="iletisim.html">İletişim</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="page-content-wrapper">
+        <div class="container">
+            <header class="ad-header">
+                <h1 class="ad-title">FC25 Elit Hesap: TOTY Kadro & Yüksek Coins!</h1>
+                <p class="ad-subtitle">[Hesap Nickiniz] - Hemen Oynamaya Başla!</p>
+            </header>
+
+            <section class="main-content">
+                <div class="gallery-price-area">
+                    <div class="image-gallery">
+                        <div class="main-image">
+                            <img id="mainAdImage" src="images/img1.png" alt="FC25 Ana Kadro">
+                        </div>
+                        <div class="thumbnail-gallery">
+                            <img src="images/img1.png" alt="Kadro 1" data-full-src="images/img1.png">
+                            <img src="images/img2.png" alt="Kadro 2" data-full-src="images/img2.png">
+                            <img src="images/img3.png" alt="Untradeable" data-full-src="images/img3.png">
+                            <img src="images/img4.png" alt="Kulup Stats" data-full-src="images/img4.png">
+                            <img src="images/img5.png" alt="Oyuncu Listesi" data-full-src="images/img5.png">
+                            <img src="images/img3.png" alt="FUT Level" data-full-src="images/img3.png">
+                        </div>
+                    </div>
+
+                    <div class="ad-sidebar">
+                        <div class="price-box">
+                            <span class="price-label">FİYAT</span>
+                            <span class="price-value">12.500 TL</span>
+                            <span class="price-note">(Pazarlık Payı Mevcuttur)</span>
+                        </div>
+
+                        <div class="contact-box">
+                            <h3>Satıcıyla İletişim</h3>
+                            <p class="contact-info-text">Detaylı bilgi ve satın alma için aşağıdaki kanallardan ulaşabilirsiniz:</p>
+                            <a href="https://wa.me/905306301992?text=Merhaba,%20FC25%20hesabınızla%20ilgileniyorum.%20İlan%20numarası:%20[İlan_ID_Niz]" target="_blank" class="whatsapp-button">
+                                <i class="fab fa-whatsapp"></i> WhatsApp ile İletişime Geç
+                            </a>
+                            <p class="contact-detail"><i class="fas fa-envelope"></i> E-posta: <a href="mailto:fc25coinsmarket@gmail.com">fc25coinsmarket@gmail.com</a></p>
+                            <p class="contact-detail"><i class="fas fa-comment-dots"></i> Discord: <span class="discord-tag">FC25Gamer#1234</span></p>
+                            <p class="contact-detail"><i class="fas fa-hashtag"></i> İlan No: <strong>#FC25ILAN001</strong></p>
+                        </div>
+
+                        <div class="safety-tips">
+                            <h3>Güvenlik İpuçları</h3>
+                            <ul>
+                                <li><i class="fas fa-shield-alt"></i> Ödeme yapmadan önce hesap bilgilerini teyit edin.</li>
+                                <li><i class="fas fa-user-check"></i> Satıcı ile doğrudan iletişime geçin.</li>
+                                <li><i class="fas fa-ban"></i> Herhangi bir şüpheli durumda işlemi durdurun.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="ad-details-section">
+                    <div class="detail-box">
+                        <h3><i class="fas fa-info-circle"></i> Temel Hesap Bilgileri</h3>
+                        <ul class="detail-list">
+                            <li><strong>Platform:</strong> PlayStation 5 (PS5) / PlayStation 4 (PS4)</li>
+                            <li><strong>Oyun Sürümü:</strong> Ultimate Edition (Dijital)</li>
+                            <li><strong>Coins:</strong> 5.250.000 (Oyun içi)</li>
+                            <li><strong>Kadronun Tahmini Değeri:</strong> 25.000.000+ Coins</li>
+                            <li><strong>Weekend League Derecesi:</strong> Ortalama 16-4 (Rank II)</li>
+                            <li><strong>Division Rivals Ligi:</strong> Elit Lig</li>
+                            <li><strong>Kulüp Kurulma Tarihi:</strong> Ekim 2024</li>
+                        </ul>
+                    </div>
+
+                    <div class="detail-box">
+                        <h3><i class="fas fa-file-alt"></i> Açıklama</h3>
+                        <p>
+                            FC26'in en iyi kadrolarından birine sahip, rekabetçi bir hesap arayanlar için kaçırılmayacak fırsat! Bu hesap, baştan sona özenle kurulmuş ve birçok özel etkinlikle güçlendirilmiştir. Kulübümde şimdiye kadar hiçbir ban veya uyarı almadım, temiz bir geçmişe sahiptir.
+                        </p>
+                        <p>
+                            Kadromda, her biri oyunun en iyi oyuncularından olan **97 OVR TOTY Mbappé, 96 OVR TOTS Bellingham, 95 OVR Icon R9 Ronaldo** gibi oyuncular bulunmaktadır. Ayrıca, Squad Building Challenge'lar (SBC) ve görevler aracılığıyla elde edilmiş birçok değerli untradeable oyuncu (örneğin 94 OVR Prime Icon Zidane, 93 OVR Fantasy Hero Lucio) mevcuttur.
+                        </p>
+                        <p>
+                            Hesapta aktif olarak kullanılan 5.25 milyonun üzerinde oyun içi coins bulunmaktadır, bu sayede hemen yeni oyuncu transferleri yapabilir veya mevcut kadronuzu daha da geliştirebilirsiniz. Sezonluk görevler büyük ölçüde tamamlanmış, özel pack'ler ve oyuncu seçimleri sizi bekliyor. Weekend League'de düzenli olarak Rank II derecesi alıyorum, bu da hesabın rekabetçi gücünü gösteriyor.
+                        </p>
+                        <p>
+                            Hesap devri sonrası tüm bilgiler (e-posta, şifre vb.) eksiksiz olarak teslim edilecektir. Detaylı bilgi veya ek görsel talep etmek için lütfen WhatsApp üzerinden iletişime geçin. Ciddi alıcılar mesaj atsın.
+                        </p>
+                    </div>
+
+                    <div class="detail-box">
+                        <h3><i class="fas fa-list-check"></i> Hesap Özellikleri / Ekstra Bilgiler</h3>
+                        <ul class="feature-grid">
+                            <li><i class="fas fa-gem"></i> **Önemli Untradeable Oyuncular:** (Listeleyiniz)
+                                <ul>
+                                    <li>94 OVR Icon Ronaldinho (Prime)</li>
+                                    <li>93 OVR Hero Ginola (Fantasy)</li>
+                                    <li>92 OVR TOTW Salah</li>
+                                    <li>91 OVR POTM Bruno Fernandes</li>
+                                </ul>
+                            </li>
+                            <li><i class="fas fa-box-open"></i> **Açılmamış Paketler:** 10+ nadir mega paket, 5+ 85+ oyuncu seçimi vb.</li>
+                            <li><i class="fas fa-coins"></i> **Transfer Listesi Durumu:** 500k+ değerinde oyuncu/öğe mevcut.</li>
+                            <li><i class="fas fa-star"></i> **Hedefler/Görevler:** Sezonluk görevler %90 tamamlanmış.</li>
+                            <li><i class="fas fa-shield-alt"></i> **Ban Durumu:** Geçmişte ve güncelde herhangi bir ban/uyarı bulunmamaktadır.</li>
+                            <li><i class="fas fa-user-plus"></i> **Hesap Aktiviteleri:** Sadece kişisel kullanım, bot veya hile yazılımı kullanılmamıştır.</li>
+                            <li><i class="fas fa-gamepad"></i> **Diğer Oyunlar:** Hesapta [Başka Oyun Adı] gibi başka oyunlar da bulunabilir (varsa belirtin).</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p>&copy; 2025 FC26 Coin Store. Tüm Hakları Saklıdır.</p>
+        <p>Bu site bağımsız bir oluşumdur ve EA Sports/Electronic Arts ile doğrudan ilişkili değildir.</p>
+    </footer>
+
+    <a href="https://wa.me/905306301992" class="whatsapp-fixed-button" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const mainAdImage = document.getElementById('mainAdImage');
+            const thumbnailImages = document.querySelectorAll('.thumbnail-gallery img');
+
+            thumbnailImages.forEach(thumbnail => {
+                thumbnail.addEventListener('click', function() {
+                    // Tüm thumbnail'lardan 'active' sınıfını kaldır
+                    thumbnailImages.forEach(img => img.classList.remove('active'));
+                    // Tıklanan thumbnail'a 'active' sınıfını ekle
+                    this.classList.add('active');
+
+                    // Ana görseli tıklandığı resmin tam boyutlu haliyle değiştir
+                    const fullSrc = this.getAttribute('data-full-src');
+                    mainAdImage.src = fullSrc;
+                });
+            });
+
+            // Sayfa yüklendiğinde ilk thumbnail'ı aktif yap
+            if (thumbnailImages.length > 0) {
+                thumbnailImages[0].classList.add('active');
+            }
+        });
+    </script>
+</body>
+</html>

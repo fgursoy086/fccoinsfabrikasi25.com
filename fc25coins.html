@@ -1,0 +1,1047 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FC 25 Coin Paketleri - En Güvenilir Mağaza</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+        /* Genel Stil */
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: #f0f2f5;
+            margin: 0;
+            color: #333;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* Header (Navigasyon Çubuğu) Stili */
+        .header {
+            background-color: #2c3e50;
+            color: #fff;
+            padding: 25px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            flex-wrap: wrap;
+        }
+
+        .header .logo {
+            font-size: 2.2em;
+            font-weight: 700;
+            color: #fff;
+            text-decoration: none;
+            margin-right: 30px;
+        }
+
+        .header .nav-links {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .header .nav-links li a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 1.25em;
+            transition: color 0.3s ease;
+            padding: 5px 0;
+            display: block;
+        }
+
+        .header .nav-links li a:hover {
+            color: #e67e22;
+        }
+
+        /* Ana İçerik Kapsayıcısı */
+        .main-content-wrapper {
+            flex-grow: 1;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 40px 20px;
+            gap: 30px;
+            width: 100%;
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+
+        /* Ürün Kartları İçin Esnek Konteyner */
+        .product-cards-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            width: 100%;
+            flex-shrink: 0;
+        }
+
+        /* Ürün Kartı Stili (Coin Alım Kartları) */
+        .product-card {
+            background-color: #fff;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            width: 100%;
+            max-width: 350px;
+            text-align: center;
+            padding-bottom: 20px;
+            transition: transform 0.3s ease;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 120px;
+            background-image: url('images/coin.png');
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center;
+            border-top-left-radius: 12px;
+            border-top-right-radius: 12px;
+        }
+
+        /* Coin Satma Kartı Özel Stili */
+        .sell-coin-card {
+            background-color: #ecf0f1;
+            border: 2px dashed #95a5a6;
+            color: #34495e;
+        }
+
+        .sell-coin-card .card-content {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            height: 100%;
+        }
+
+        .sell-coin-card h2 {
+            font-size: 2em;
+            margin-bottom: 15px;
+            color: #34495e;
+        }
+
+        .sell-coin-card .icon-large {
+            font-size: 4em;
+            color: #e67e22;
+            margin-bottom: 20px;
+        }
+
+        .sell-coin-card .description {
+            font-size: 1.1em;
+            color: #555;
+            margin-bottom: 30px;
+            min-height: auto;
+        }
+
+        .sell-coin-card .action-button {
+            background-color: #3498db;
+            color: #fff;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.2em;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            width: 90%;
+            max-width: 280px;
+        }
+
+        .sell-coin-card .action-button:hover {
+            background-color: #2980b9;
+            transform: translateY(-2px);
+        }
+
+        /* Platform Etiketleri */
+        .platform-tags {
+            padding: 10px 0 5px;
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            font-size: 1.1em;
+            color: #555;
+        }
+
+        .platform-tags .icon {
+            font-size: 1.2em;
+            color: #34495e;
+        }
+
+        .product-details {
+            padding: 20px;
+        }
+
+        h2 {
+            font-size: 1.8em;
+            color: #2c3e50;
+            margin-bottom: 8px;
+        }
+
+        .price {
+            font-size: 2.2em;
+            font-weight: 700;
+            color: #27ae60;
+            margin-bottom: 15px;
+        }
+
+        .description {
+            font-size: 0.95em;
+            color: #555;
+            line-height: 1.5;
+            margin-bottom: 25px;
+            min-height: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .buy-button {
+            background-color: #e67e22;
+            color: #fff;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1em;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            width: 90%;
+            max-width: 250px;
+            margin-top: 10px;
+        }
+
+        .buy-button:hover {
+            background-color: #d35400;
+            transform: translateY(-2px);
+        }
+
+        .delivery-info {
+            font-size: 0.8em;
+            color: #777;
+            margin-top: 20px;
+        }
+
+        /* Yeni Eklenen Sağ Sidebar Stilleri */
+        .right-sidebar {
+            width: 350px; /* GENİŞLİK ARTIRILDI */
+            flex-shrink: 0;
+            background-color: #fff;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            padding: 20px;
+            box-sizing: border-box;
+            text-align: center;
+        }
+
+        .right-sidebar h3 {
+            color: #2c3e50;
+            font-size: 1.5em;
+            margin-top: 0;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 10px;
+        }
+
+        .social-links {
+            display: flex;
+            flex-direction: column; /* İkonların alt alta olmasını sağlar */
+            gap: 25px; /* İkonlar arası boşluğu artırdık */
+            align-items: center;
+            margin-top: 20px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #eee;
+        }
+
+        /* SOSYAL MEDYA İKONLARI - BÜYÜTÜLMÜŞ */
+        .social-links a {
+            font-size: 3.8em; /* Daha da büyütüldü (önceki 3.0em'den) */
+            color: #2c3e50;
+            transition: color 0.3s ease, transform 0.2s ease;
+        }
+
+        /* Sosyal medya ikonlarına özel renkler */
+        .social-links a.facebook-icon:hover { color: #3b5998; transform: scale(1.1); }
+        .social-links a.twitter-icon:hover { color: #1da1f2; transform: scale(1.1); }
+        .social-links a.instagram-icon:hover { color: #e1306c; transform: scale(1.1); }
+        .social-links a.tiktok-icon:hover { color: #000; transform: scale(1.1); }
+
+        /* YENİ SLOGAN/TANITIM METNİ STİLLERİ - BÜYÜTÜLMÜŞ */
+        .promo-text {
+            margin-top: 20px;
+            font-size: 1.3em; /* Daha da büyütüldü (önceki 1.1em'den) */
+            color: #555;
+            line-height: 1.6; /* Satır yüksekliği biraz artırıldı */
+            text-align: center;
+            padding-bottom: 25px; /* Biraz daha alt boşluk */
+            border-bottom: 1.5px solid #ddd; /* Çizgi kalınlığı hafif artırıldı */
+            margin-bottom: 25px; /* Biraz daha alt boşluk */
+        }
+
+        .promo-text strong {
+            color: #e67e22;
+            font-weight: 800; /* Font ağırlığı biraz daha artırıldı */
+        }
+
+        /* Sağ Sidebar'a Özel Özellikler Bölümü Stilleri */
+        .features-sidebar-section {
+            background-color: #f8f8f8; /* Daha açık bir arka plan */
+            border-radius: 8px;
+            padding: 15px;
+            margin-top: 10px; /* Sosyal medya ve promo metinden biraz boşluk */
+            border: 1px solid #eee;
+        }
+
+        .features-sidebar-section h4 {
+            color: #2c3e50;
+            font-size: 1.3em;
+            margin-top: 0;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .features-sidebar-grid {
+            display: grid;
+            grid-template-columns: 1fr; /* Sidebar'da tek sütun */
+            gap: 20px;
+        }
+
+        .features-sidebar-item {
+            display: flex;
+            align-items: flex-start; /* İçeriği yukarıdan hizala */
+            gap: 15px;
+            text-align: left; /* Metin sola hizalı */
+        }
+
+        .features-sidebar-item .icon {
+            font-size: 1.8em; /* İkon boyutu */
+            color: #e67e22; /* Turuncu renk */
+            flex-shrink: 0; /* İkonun küçülmesini engelle */
+            width: 30px; /* Sabit genişlik */
+            text-align: center;
+        }
+
+        .features-sidebar-item .content h5 {
+            font-size: 1em;
+            color: #2c3e50;
+            margin-top: 0;
+            margin-bottom: 5px;
+        }
+
+        .features-sidebar-item .content p {
+            font-size: 0.85em;
+            color: #666;
+            line-height: 1.4;
+            margin: 0;
+        }
+
+
+        /* Responsive Tasarım - Genel */
+        @media (min-width: 768px) {
+            .main-content-wrapper {
+                align-items: flex-start;
+            }
+        }
+        
+        /* Büyük ekranlarda (sidebar'ı göstermek için) */
+        @media (min-width: 1400px) { /* Buradaki eşik değeri önemlidir */
+            .main-content-wrapper {
+                justify-content: space-between;
+                max-width: 1600px; /* Bu değeri artırarak genel içeriğin genişliğini ayarlayabilirsiniz */
+            }
+            .product-cards-container {
+                /* Sidebar'ın yeni genişliğini (350px) ve aradaki boşluğu (30px) dikkate al */
+                max-width: calc(1600px - 350px - 30px); /* 1600 - 350 - 30 = 1220px */
+                justify-content: flex-end; /* Kartları sağa doğru hizala */
+            }
+            .product-card {
+                width: calc(33.33% - 20px); /* Kapsayıcı küçüldüğü için %33.33 daha uygun olabilir */
+            }
+            .sell-coin-card {
+                width: calc(33.33% - 20px);
+            }
+            .right-sidebar {
+                display: block;
+                width: 350px; /* Sabit yeni genişlik */
+            }
+        }
+        
+        /* Orta boyutlu ekranlarda (sidebar'ı gizle) */
+        @media (max-width: 1399px) { /* 1400px altındaki tüm ekranlar */
+            .right-sidebar {
+                display: none;
+            }
+            .main-content-wrapper {
+                justify-content: center;
+            }
+            .product-cards-container {
+                max-width: 1200px; /* Sidebar olmadığı için daha geniş olabilir */
+            }
+            .product-card {
+                width: calc(25% - 22.5px); /* 4 kart sığdırmak için */
+            }
+            .sell-coin-card {
+                width: calc(25% - 22.5px);
+            }
+        }
+
+        /* Tablet boyutunda (768px-1399px arası) 3 kart (eski 1199px değişti) */
+        @media (min-width: 768px) and (max-width: 1399px) {
+            .product-card {
+                width: calc(33.33% - 20px); /* 3 kart */
+            }
+            .sell-coin-card {
+                width: calc(33.33% - 20px);
+            }
+        }
+
+        /* Mobil boyutunda (480px-767px arası) 2 kart */
+        @media (min-width: 480px) and (max-width: 767px) {
+            .product-card {
+                width: calc(50% - 15px);
+            }
+            .sell-coin-card {
+                width: calc(50% - 15px);
+            }
+            .product-cards-container {
+                gap: 20px;
+            }
+        }
+
+        /* Çok küçük ekranlar (479px altı) 1 kart */
+        @media (max-width: 479px) {
+            .product-card {
+                width: 100%;
+                max-width: 300px;
+            }
+            .sell-coin-card {
+                width: 100%;
+                max-width: 300px;
+            }
+            .product-cards-container {
+                gap: 20px;
+                padding: 0 10px;
+            }
+            .main-content-wrapper {
+                padding: 20px 10px;
+            }
+            .header {
+                padding: 15px 20px;
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .header .nav-links {
+                flex-direction: column;
+                gap: 10px;
+                width: 100%;
+                align-items: flex-start;
+                margin-top: 15px;
+            }
+            .header .logo {
+                margin-bottom: 15px;
+            }
+        }
+
+        /* Footer (Alt Kısım) Stili */
+        .footer {
+            background-color: #2c3e50;
+            color: #fff;
+            text-align: center;
+            padding: 20px;
+            font-size: 0.9em;
+            margin-top: auto;
+        }
+
+        /* WhatsApp Butonu Stili */
+        .whatsapp-button {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: #25D366;
+            color: white;
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 2.2em;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            z-index: 1000;
+            text-decoration: none;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+
+        .whatsapp-button:hover {
+            background-color: #1DA851;
+            transform: scale(1.05);
+        }
+
+        /* Mobil Cihazlar İçin Ayarlamalar (Opsiyonel: Daha küçük buton) */
+        @media (max-width: 767px) {
+            .whatsapp-button {
+                width: 50px;
+                height: 50px;
+                font-size: 1.8em;
+                bottom: 20px;
+                right: 20px;
+            }
+        }
+
+        /* Pop-up (Modal) Stilleri */
+        .modal {
+            display: none;  
+            position: fixed;    
+            z-index: 1001;  
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto; 
+            background-color: rgba(0,0,0,0.6);  
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        .modal-content {
+            background-color: #fefefe;
+            margin: auto;   
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+            width: 90%;
+            max-width: 500px;   
+            position: relative;
+            animation-name: animatetop;
+            animation-duration: 0.4s;
+            text-align: center;
+        }
+
+        /* Modal animasyonu */
+        @keyframes animatetop {
+            from {top: -300px; opacity: 0}
+            to {top: 0; opacity: 1}
+        }
+
+        .close-button {
+            color: #aaa;
+            position: absolute;
+            top: 15px;
+            right: 25px;
+            font-size: 30px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+
+        .close-button:hover,
+        .close-button:focus {
+            color: #333;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .modal-content h3 {
+            color: #2c3e50;
+            font-size: 2em;
+            margin-bottom: 20px;
+        }
+
+        .modal-content p {
+            font-size: 1.1em;
+            color: #555;
+            margin-bottom: 25px;
+        }
+
+        .modal-form label {
+            display: block;
+            text-align: left;
+            margin-bottom: 8px;
+            font-weight: 700;
+            color: #444;
+        }
+
+        .modal-form input[type="text"],
+        .modal-form input[type="email"],
+        .modal-form input[type="tel"],
+        .modal-form select {    
+            width: calc(100% - 20px);   
+            padding: 12px 10px;
+            margin-bottom: 20px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 1em;
+            box-sizing: border-box;    
+        }
+
+        .modal-form button {
+            background-color: #27ae60;  
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1.2em;
+            font-weight: 700;
+            transition: background-color 0.3s ease;
+            width: 100%;
+        }
+
+        .modal-form button:hover {
+            background-color: #219d55;
+        }
+
+        /* Sipariş Onay Mesajı Stili */
+        .order-success-message {
+            display: none;  
+            background-color: #d4edda;
+            color: #155724;
+            padding: 25px;
+            border-radius: 12px;
+            border: 1px solid #c3e6cb;
+            margin-top: 20px;
+            text-align: center;
+            font-size: 1.2em;
+        }
+
+        .order-success-message h4 {
+            font-size: 1.6em;
+            margin-top: 0;
+            color: #155724;
+        }
+
+        .order-success-message p {
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <a href="#" class="logo">FC25 Coin Store</a>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="#">Anasayfa</a></li>
+                <li><a href="#">Sipariş Takip</a></li>
+                <li><a href="nasil-calisir.html">Nasıl Çalışır?</a></li>
+                <li><a href="#">Platformlar</a></li>
+                <li><a href="#">Ödeme Yöntemleri</a></li>
+                <li><a href="#">İletişim</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="main-content-wrapper">
+        <div class="product-cards-container">
+            <div class="product-card">
+                <div class="product-image" style="background-image: url('images/coin.png');"></div>
+                <div class="platform-tags">
+                    <i class="fa-solid fa-desktop icon" title="PC"></i>
+                    <i class="fa-brands fa-playstation icon" title="PlayStation"></i>
+                    <i class="fa-brands fa-xbox icon" title="Xbox"></i>
+                </div>
+                <div class="product-details">
+                    <h2>100.000 FC 25 Ultimate Team Coin</h2>
+                    <div class="price">₺499.99</div>
+                    <p class="description">
+                        Hayalinizdeki takımı kurmak için 1 Milyon coin'e güvenle ve hızlıca sahip olun.
+                    </p>
+                    <button class="buy-button" data-coin-amount="100.000">Şimdi Satın Al</button>
+                    <p class="delivery-info">Teslimat: 5-15 dakika</p>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image" style="background-image: url('images/coin.png');"></div>
+                <div class="platform-tags">
+                    <i class="fa-solid fa-desktop icon" title="PC"></i>
+                    <i class="fa-brands fa-playstation icon" title="PlayStation"></i>
+                    <i class="fa-brands fa-xbox icon" title="Xbox"></i>
+                </div>
+                <div class="product-details">
+                    <h2>200.000 FC 25 Ultimate Team Coin</h2>
+                    <div class="price">₺999.99</div>
+                    <p class="description">
+                        Yarı fiyatına süper fırsat! Takımınızı güçlendirmek için ideal coin paketi.
+                    </p>
+                    <button class="buy-button" data-coin-amount="200.000">Şimdi Satın Al</button>
+                    <p class="delivery-info">Teslimat: 5-15 dakika</p>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image" style="background-image: url('images/coin.png');"></div>
+                <div class="platform-tags">
+                    <i class="fa-solid fa-desktop icon" title="PC"></i>
+                    <i class="fa-brands fa-playstation icon" title="PlayStation"></i>
+                    <i class="fa-brands fa-xbox icon" title="Xbox"></i>
+                </div>
+                <div class="product-details">
+                    <h2>500.000 FC 25 Ultimate Team Coin</h2>
+                    <div class="price">₺2499.99</div>
+                    <p class="description">
+                        Mega paket! En çok coin'e sahip olun ve rakiplerinizi geride bırakın.
+                    </p>
+                    <button class="buy-button" data-coin-amount="500.000">Şimdi Satın Al</button>
+                    <p class="delivery-info">Teslimat: 5-20 dakika</p>
+                </div>
+            </div>
+                <div class="product-card">
+                <div class="product-image" style="background-image: url('images/coin.png');"></div>
+                <div class="platform-tags">
+                    <i class="fa-solid fa-desktop icon" title="PC"></i>
+                    <i class="fa-brands fa-playstation icon" title="PlayStation"></i>
+                    <i class="fa-brands fa-xbox icon" title="Xbox"></i>
+                </div>
+                <div class="product-details">
+                    <h2>1.000.000 FC 25 Ultimate Team Coin</h2>
+                    <div class="price">₺4999.99</div>
+                    <p class="description">
+                        Mega paket! En çok coin'e sahip olun ve rakiplerinizi geride bırakın.
+                    </p>
+                    <button class="buy-button" data-coin-amount="1.000.000">Şimdi Satın Al</button>
+                    <p class="delivery-info">Teslimat: 5-20 dakika</p>
+                </div>
+            </div>
+                <div class="product-card">
+                <div class="product-image" style="background-image: url('images/coin.png');"></div>
+                <div class="platform-tags">
+                    <i class="fa-solid fa-desktop icon" title="PC"></i>
+                    <i class="fa-brands fa-playstation icon" title="PlayStation"></i>
+                    <i class="fa-brands fa-xbox icon" title="Xbox"></i>
+                </div>
+                <div class="product-details">
+                    <h2>1.500.000 FC 25 Ultimate Team Coin</h2>
+                    <div class="price">₺7499.99</div>
+                    <p class="description">
+                        Mega paket! En çok coin'e sahip olun ve rakiplerinizi geride bırakın.
+                    </p>
+                    <button class="buy-button" data-coin-amount="1.500.000">Şimdi Satın Al</button>
+                    <p class="delivery-info">Teslimat: 5-20 dakika</p>
+                </div>
+            </div>
+
+            <div class="product-card sell-coin-card">
+                <div class="card-content">
+                    <i class="fa-solid fa-hand-holding-dollar icon-large"></i>
+                    <h2>Coinlerini Bize Sat!</h2>
+                    <p class="description">
+                        Fazla coinlerin mi var? En yüksek fiyattan anında bize sat, paranı hızlıca al. Güvenli ve kolay işlem!
+                    </p>
+                    <button class="action-button" id="sellCoinsButton">Şimdi Sat</button>
+                </div>
+            </div>
+
+        </div>
+
+        <aside class="right-sidebar">
+            <h3>Bizi Takip Edin!</h3>
+            <div class="social-links">
+                <a href="https://facebook.com/yourpage" target="_blank" class="facebook-icon" title="Facebook Sayfamız"><i class="fab fa-facebook-f"></i></a>
+                <a href="https://twitter.com/yourpage" target="_blank" class="twitter-icon" title="Twitter Hesabımız"><i class="fab fa-twitter"></i></a>
+                <a href="https://instagram.com/yourpage" target="_blank" class="instagram-icon" title="Instagram Hesabımız"><i class="fab fa-instagram"></i></a>
+                <a href="https://tiktok.com/@yourpage" target="_blank" class="tiktok-icon" title="TikTok Hesabımız"><i class="fab fa-tiktok"></i></a>
+            </div>
+            <div class="promo-text">
+                <p><strong>FC 25 Coin</strong> alım-satımında hızlı, güvenli ve en uygun fiyatlarla hizmetinizdeyiz!</p>
+            </div>
+
+            <div class="features-sidebar-section">
+                <h4>Neden Bizi Seçmelisiniz?</h4>
+                <div class="features-sidebar-grid">
+                    <div class="features-sidebar-item">
+                        <div class="icon"><i class="fas fa-shield-alt"></i></div>
+                        <div class="content">
+                            <h5>7 GÜNLÜK GARANTİ</h5>
+                            <p>Her sipariş, satış sonrası iade ve güvenlik garantisi ile desteklenir.</p>
+                        </div>
+                    </div>
+                    <div class="features-sidebar-item">
+                        <div class="icon"><i class="fas fa-rocket"></i></div>
+                        <div class="content">
+                            <h5>HIZLI TESLİMAT 24/7</h5>
+                            <p>Coinleriniz, siparişiniz için doğrudan size otomatik olarak aktarılacaktır.</p>
+                        </div>
+                    </div>
+                    <div class="features-sidebar-item">
+                        <div class="icon"><i class="fas fa-magic"></i></div>
+                        <div class="content">
+                            <h5>GÜVENLİ VE RAHAT TAKAS</h5>
+                            <p>En yaygın ve güvenilir FC Coin teslimat yöntemi.</p>
+                        </div>
+                    </div>
+                    <div class="features-sidebar-item">
+                        <div class="icon"><i class="fas fa-percent"></i></div>
+                        <div class="content">
+                            <h5>%5 VERGİ KARŞILANIYOR</h5>
+                            <p>Sipariş ettiğiniz tam miktarda coin + Hediyeler ve Nakit iade alacaksınız.</p>
+                        </div>
+                    </div>
+                    <div class="features-sidebar-item">
+                        <div class="icon"><i class="fas fa-tags"></i></div>
+                        <div class="content">
+                            <h5>EN İYİ FİYAT</h5>
+                            <p>Herhangi bir risk almadan güvenli bir coin teslimatı için en düşük fiyatın keyfini çıkarın. Her alışverişte hediyeler & geri ödemeler.</p>
+                        </div>
+                    </div>
+                    <div class="features-sidebar-item">
+                        <div class="icon"><i class="fas fa-headset"></i></div>
+                        <div class="content">
+                            <h5>CANLI DESTEK</h5>
+                            <p>Herhangi bir FC durumuunda canlı sohbet destek uzmanlarımızdan yardım alın FUT, hesap ayarları, coin transferi & ödemeler</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+    </div>
+
+    <footer class="footer">
+        &copy; 2025 FC25 Coin Store. Tüm Hakları Saklıdır.
+    </footer>
+
+    <a href="https://wa.me/905306301992?text=Merhaba,%20FC%2025%20Coin%20hakkında%20bilgi%20almak%20istiyorum." class="whatsapp-button" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <div id="orderModal" class="modal">
+        <div class="modal-content">
+            <span class="close-button buy-close-button">&times;</span>  
+            <div id="orderFormContainer">
+                <h3>Hızlı Sipariş Ver</h3>
+                <p id="modalCoinAmountText"></p>
+                <form id="quickOrderForm" class="modal-form">
+                    <input type="hidden" name="formType" value="buy">  
+                    <input type="hidden" id="modalCoinAmount" name="coinAmount">
+
+                    <label for="name">Adınız Soyadınız:</label>
+                    <input type="text" id="name" name="name" required>
+
+                    <label for="email">E-posta Adresiniz:</label>
+                    <input type="email" id="email" name="email" required>
+
+                    <label for="phone">Telefon Numaranız:</label>
+                    <input type="tel" id="phone" name="phone" placeholder="Örn: 5xx1234567" required>
+
+                    <label for="platform">Platform:</label>
+                    <select id="platform" name="platform" required>
+                        <option value="">Platform Seçiniz</option>
+                        <option value="PC">PC</option>
+                        <option value="PlayStation">PlayStation</option>
+                        <option value="Xbox">Xbox</option>
+                    </select>
+
+                    <button type="submit">Siparişi Tamamla</button>
+                </form>
+            </div>
+            <div id="orderSuccess" class="order-success-message">
+                <h4>Siparişiniz Alınmıştır!</h4>
+                <p>En kısa sürede WhatsApp üzerinden sizinle iletişime geçeceğiz. Teşekkür ederiz!</p>
+                <p>İletişim Numaranız: <span id="successPhone"></span></p>
+            </div>
+        </div>
+    </div>
+
+    <div id="sellCoinModal" class="modal">
+        <div class="modal-content">
+            <span class="close-button sell-close-button">&times;</span>
+            <div id="sellCoinFormContainer">
+                <h3>Coinlerini Bize Sat</h3>
+                <p>FC 25 Ultimate Team Coin'lerini bize satmak için aşağıdaki formu doldur.</p>
+                <form id="sellCoinForm" class="modal-form">
+                    <label for="sellName">Adınız Soyadınız:</label>
+                    <input type="text" id="sellName" name="name" required>
+
+                    <label for="sellEmail">E-posta Adresiniz:</label>
+                    <input type="email" id="sellEmail" name="email" required>
+
+                    <label for="sellPhone">Telefon Numaranız:</label>
+                    <input type="tel" id="sellPhone" name="phone" placeholder="Örn: 5xx1234567" required>
+
+                    <label for="sellCoinAmount">Satmak İstediğiniz Coin Miktarı:</label>
+                    <select id="sellCoinAmount" name="coinAmount" required>
+                        <option value="">Miktar Seçiniz</option>
+                        <option value="100000">100.000 Coin</option>
+                        <option value="250000">250.000 Coin</option>
+                        <option value="500000">500.000 Coin</option>
+                        <option value="1000000">1.000.000 Coin</option>
+                        <option value="2000000">2.000.000 Coin</option>
+                        <option value="5000000">5.000.000 Coin</option>
+                        <option value="10000000">10.000.000 Coin veya üzeri</option>
+                    </select>
+
+                    <label for="sellPlatform">Platform:</label>
+                    <select id="sellPlatform" name="platform" required>
+                        <option value="">Platform Seçiniz</option>
+                        <option value="PC">PC</option>
+                        <option value="PlayStation">PlayStation</option>
+                        <option value="Xbox">Xbox</option>
+                    </select>
+                    
+                    <input type="hidden" name="formType" value="sell">
+
+                    <button type="submit">Satış Talebi Oluştur</button>
+                </form>
+            </div>
+            <div id="sellCoinSuccess" class="order-success-message">
+                <h4>Satış Talebiniz Alınmıştır!</h4>
+                <p>Coin satış talebiniz alınmıştır. En kısa sürede WhatsApp üzerinden sizinle iletişime geçeceğiz. Teşekkür ederiz!</p>
+                <p>İletişim Numaranız: <span id="sellSuccessPhone"></span></p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // GOOGLE APPS SCRIPT WEB UYGULAMASI URL'İNİ BURAYA YAPIŞTIRIN
+        // Örneğin: const GOOGLE_SHEETS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxxxxxxxxx/exec';
+        const GOOGLE_SHEETS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxXpN1ovMyaeUTRksuKez3b-YPA34WvITRIO6RaRwh330arN-gmpyJH6P2IGeUUr9cVVA/exec'; // BU SATIRI KENDİ URL'İNİZLE DEĞİŞTİRİN
+
+        // Alış Pop-up elemanları
+        const orderModal = document.getElementById('orderModal');    
+        const buyCloseButton = document.querySelector('.buy-close-button'); // Alış modalı için X butonu
+        const buyButtons = document.querySelectorAll('.buy-button');
+        const quickOrderForm = document.getElementById('quickOrderForm');
+        const modalCoinAmountText = document.getElementById('modalCoinAmountText');
+        const modalCoinAmountInput = document.getElementById('modalCoinAmount');
+        const orderFormContainer = document.getElementById('orderFormContainer');
+        const orderSuccessMessage = document.getElementById('orderSuccess');
+        const successPhoneSpan = document.getElementById('successPhone');
+
+        // Coin Satış Pop-up elemanları
+        const sellCoinModal = document.getElementById('sellCoinModal');
+        const sellCloseButton = document.querySelector('.sell-close-button');
+        const sellCoinsButton = document.getElementById('sellCoinsButton');
+        const sellCoinForm = document.getElementById('sellCoinForm');
+        const sellCoinFormContainer = document.getElementById('sellCoinFormContainer');
+        const sellCoinSuccessMessage = document.getElementById('sellCoinSuccess');
+        const sellSuccessPhoneSpan = document.getElementById('sellSuccessPhone');
+
+        // Alış butonlarına tıklama olayı
+        buyButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                const coinAmount = this.dataset.coinAmount;
+                modalCoinAmountText.textContent = `${coinAmount} FC 25 Ultimate Team Coin sipariş ediyorsunuz.`;
+                modalCoinAmountInput.value = coinAmount;
+                orderFormContainer.style.display = 'block';
+                orderSuccessMessage.style.display = 'none'; // Başarı mesajını gizle
+                orderModal.style.display = 'flex'; // Modalı göster
+            });
+        });
+
+        // Alış modalını kapatma
+        buyCloseButton.addEventListener('click', function() {
+            orderModal.style.display = 'none';
+            quickOrderForm.reset(); // Formu sıfırla
+        });
+
+        // Coin Satış butonuna tıklama olayı
+        sellCoinsButton.addEventListener('click', function() {
+            sellCoinFormContainer.style.display = 'block';
+            sellCoinSuccessMessage.style.display = 'none'; // Başarı mesajını gizle
+            sellCoinModal.style.display = 'flex'; // Modalı göster
+        });
+
+        // Satış modalını kapatma
+        sellCloseButton.addEventListener('click', function() {
+            sellCoinModal.style.display = 'none';
+            sellCoinForm.reset(); // Formu sıfırla
+        });
+
+        // Modalların dışına tıklanınca kapatma
+        window.addEventListener('click', function(event) {
+            if (event.target == orderModal) {
+                orderModal.style.display = 'none';
+                quickOrderForm.reset();
+            }
+            if (event.target == sellCoinModal) {
+                sellCoinModal.style.display = 'none';
+                sellCoinForm.reset();
+            }
+        });
+
+        // Form gönderimi (Alış)
+        quickOrderForm.addEventListener('submit', function(e) {
+            e.preventDefault(); // Varsayılan form gönderimini engelle
+
+            const formData = new FormData(this);
+            const phoneNumber = formData.get('phone'); // Telefon numarasını al
+            successPhoneSpan.textContent = phoneNumber; // Başarı mesajına ekle
+
+            fetch(GOOGLE_SHEETS_SCRIPT_URL, {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => response.json())
+            .then(data => {
+                console.log(data);
+                if (data.result === 'success') {
+                    orderFormContainer.style.display = 'none';
+                    orderSuccessMessage.style.display = 'block';
+                    // İsteğe bağlı: WhatsApp'a yönlendirme
+                    // const whatsappText = `Merhaba, ${formData.get('coinAmount')} FC 25 Ultimate Team Coin siparişi verdim. Adım: ${formData.get('name')}, Platform: ${formData.get('platform')}.`;
+                    // window.open(`https://wa.me/905306301992?text=${encodeURIComponent(whatsappText)}`, '_blank');
+                } else {
+                    alert('Sipariş gönderilirken bir hata oluştu: ' + data.error);
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert('Sipariş gönderilirken bir hata oluştu.');
+            });
+        });
+
+        // Form gönderimi (Satış)
+        sellCoinForm.addEventListener('submit', function(e) {
+            e.preventDefault(); // Varsayılan form gönderimini engelle
+
+            const formData = new FormData(this);
+            const phoneNumber = formData.get('phone'); // Telefon numarasını al
+            sellSuccessPhoneSpan.textContent = phoneNumber; // Başarı mesajına ekle
+
+            fetch(GOOGLE_SHEETS_SCRIPT_URL, {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => response.json())
+            .then(data => {
+                console.log(data);
+                if (data.result === 'success') {
+                    sellCoinFormContainer.style.display = 'none';
+                    sellCoinSuccessMessage.style.display = 'block';
+                    // İsteğe bağlı: WhatsApp'a yönlendirme
+                    // const whatsappText = `Merhaba, ${formData.get('sellCoinAmount')} FC 25 Ultimate Team Coin satışı yapmak istiyorum. Adım: ${formData.get('sellName')}, Platform: ${formData.get('sellPlatform')}.`;
+                    // window.open(`https://wa.me/905306301992?text=${encodeURIComponent(whatsappText)}`, '_blank');
+                } else {
+                    alert('Satış talebi gönderilirken bir hata oluştu: ' + data.error);
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert('Satış talebi gönderilirken bir hata oluştu.');
+            });
+        });
+    </script>
+</body>
+</html>

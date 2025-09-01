@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>İletişim & Hakkımızda - FifaCoinsFabrikasi.com</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+        /* Sizin sağladığınız header, footer ve genel body stilleri */
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: #f0f2f5;
+            margin: 0;
+            color: #333;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        .header {
+            background-color: #2c3e50;
+            color: #fff;
+            padding: 25px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            flex-wrap: wrap;
+        }
+
+        .header .logo-container {
+            font-size: 2.2em;
+            font-weight: 700;
+            color: #fff;
+            text-decoration: none;
+            margin-right: 30px;
+            display: flex;
+            align-items: center;
+        }
+
+        .site-logo {
+            height: auto;
+            width: 150px; /* Bu değeri ihtiyacınıza göre ayarlayın */
+            vertical-align: middle;
+            margin-right: 10px;
+        }
+
+        .header .nav-links {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .header .nav-links li a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 1.25em;
+            transition: color 0.3s ease;
+            padding: 5px 0;
+            display: block;
+        }
+
+        .header .nav-links li a:hover {
+            color: #e67e22;
+        }
+
+        .footer {
+            background-color: #2c3e50;
+            color: #fff;
+            text-align: center;
+            padding: 20px;
+            font-size: 0.9em;
+            margin-top: auto;
+        }
+
+        .whatsapp-button {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: #25D366;
+            color: white;
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 2.2em;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            z-index: 1000;
+            text-decoration: none;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+
+        .whatsapp-button:hover {
+            background-color: #1DA851;
+            transform: scale(1.05);
+        }
+
+        /* İletişim & Hakkımızda Sayfası İçeriği Stilleri */
+        .main-content {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 30px;
+            background-color: #fff;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            flex-grow: 1; /* İçeriğin dikeyde esnemesini sağlar */
+        }
+
+        .content-section {
+            margin-bottom: 50px;
+            padding-bottom: 30px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .content-section:last-of-type {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .content-section h1, .content-section h2 {
+            font-family: 'Poppins', sans-serif; /* Opsiyonel: Daha dinamik başlık fontu */
+            font-size: 2.8em;
+            color: #2c3e50;
+            text-align: center;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #e67e22; /* Turuncu çizgi */
+            padding-bottom: 15px;
+            display: inline-block;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .about-us-content p {
+            font-size: 1.1em;
+            line-height: 1.8;
+            color: #555;
+            text-align: justify;
+            margin-bottom: 15px;
+        }
+
+        .contact-info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .contact-item {
+            background-color: #f8f9fa;
+            border: 1px solid #e9ecef;
+            border-radius: 10px;
+            padding: 25px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .contact-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .contact-item i {
+            font-size: 2.5em;
+            color: #e67e22; /* İkon rengi turuncu */
+            margin-bottom: 15px;
+        }
+
+        .contact-item h3 {
+            font-size: 1.4em;
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+
+        .contact-item p {
+            font-size: 1em;
+            color: #555;
+            margin-bottom: 0;
+        }
+
+        .contact-item a {
+            color: #e67e22; /* Link rengi turuncu */
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .contact-item a:hover {
+            text-decoration: underline;
+        }
+
+        .contact-item .whatsapp-button-inner { /* Kart içindeki WhatsApp butonu */
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #25D366;
+            color: white;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 50px;
+            font-size: 1em;
+            font-weight: 600;
+            margin-top: 15px;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+
+        .contact-item .whatsapp-button-inner:hover {
+            background-color: #1DA851;
+            transform: translateY(-2px);
+        }
+
+        .contact-item .whatsapp-button-inner i {
+            margin-right: 8px;
+            font-size: 1.1em;
+            color: white;
+            margin-bottom: 0; /* İkonun marginini sıfırla */
+        }
+
+        /* Mobil Duyarlılık */
+        @media (max-width: 768px) {
+            .header {
+                padding: 15px 20px;
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .header .logo-container {
+                font-size: 1.8em;
+                margin-bottom: 15px;
+            }
+            .site-logo {
+                width: 120px;
+            }
+            .header .nav-links {
+                flex-direction: column;
+                gap: 10px;
+                width: 100%;
+                align-items: flex-start;
+            }
+            .header .nav-links li a {
+                font-size: 1.1em;
+                padding: 8px 0;
+            }
+
+            .main-content {
+                margin: 20px;
+                padding: 20px;
+            }
+
+            .content-section h1, .content-section h2 {
+                font-size: 2.2em;
+                margin-bottom: 25px;
+            }
+
+            .about-us-content p {
+                font-size: 1em;
+            }
+
+            .contact-info-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .contact-item {
+                padding: 20px;
+            }
+
+            .contact-item i {
+                font-size: 2em;
+                margin-bottom: 15px;
+            }
+
+            .whatsapp-button {
+                width: 50px;
+                height: 50px;
+                font-size: 1.8em;
+                bottom: 20px;
+                right: 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .header {
+                padding: 10px 15px;
+            }
+            .header .logo-container {
+                font-size: 1.5em;
+            }
+            .site-logo {
+                width: 100px;
+            }
+            .main-content {
+                margin: 15px;
+                padding: 15px;
+            }
+            .content-section h1, .content-section h2 {
+                font-size: 1.8em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <a href="index.html" class="logo-container"> 
+            <img src="images/logo1.png" alt="FC25 Coin Store Logo" class="site-logo"> FifaCoinsFabrikasi.com
+        </a>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="index.html">Anasayfa</a></li>
+            <li><a href="hesapsatis.html">Hesap&Kadro Satın al</a></li>
+            <li><a href="nasil-calisir.html">Nasıl Çalışır?</a></li>
+            <li><a href="platformlar.html">Platformlar</a></li>
+            <li><a href="odeme-yontemleri.html">Ödeme Yöntemleri</a></li>
+            <li><a href="iletisim.html">İletişim</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="main-content">
+        <section class="content-section about-us-section">
+            <h2>Hakkımızda</h2>
+            <div class="about-us-content">
+                <p>
+                    FifaCoinsFabrikasi.com olarak, FC26 evrenindeki oyuncuların Ultimate Team hayallerini gerçeğe dönüştürmeleri için buradayız. Piyasada güvenilir ve hızlı FC26 Coin satışı konusunda lider olmayı hedefliyoruz. Uzun yıllara dayanan tecrübemiz ve dinamik ekibimizle, oyunculara en uygun fiyatlarla, kesintisiz ve güvenli bir coin tedarik zinciri sunuyoruz.                </p>
+                <p>
+                    Her bir FC26 oyuncusunun hızlıca rekabete dahil olabilmesi ve hayalindeki kadroyu kurabilmesi için çalışıyoruz. Güvenlik, şeffaflık ve müşteri memnuniyeti, coin satış süreçlerimizin temelini oluşturur. En güncel transfer yöntemlerini kullanarak, satın aldığınız coinlerin hesabınıza en kısa sürede ve risksiz bir şekilde aktarılmasını sağlıyoruz.                </p>
+                <p>
+                    Piyasada "coin nereden alınır?" sorusuna en güvenilir yanıtı vermek, bizim için birincil hedeftir. Satış öncesi ve sonrası sunduğumuz kesintisiz destek ile aklınızdaki tüm soruları yanıtlıyor, sorunsuz bir alışveriş deneyimi yaşamanızı sağlıyoruz. Hayalinizdeki FC26 Ultimate Team kadrosuna ulaşmak için ihtiyacınız olan coinler, sadece bir tık uzağınızda! Güvenilirliği ve hızı bir arada arayan tüm FC26 oyuncularını platformumuza bekliyoruz.                </p>
+            </div>
+        </section>
+
+        <section class="content-section contact-info-section">
+            <h2>İletişim Bilgilerimiz</h2>
+            <div class="contact-info-grid">
+                <div class="contact-item">
+                    <i class="fas fa-phone-alt"></i>
+                    <h3>Telefon Numaramız</h3>
+                    <p><a href="tel:+905306301992">+90 530 630 19 92</a></p>
+                    <p>Hafta İçi: 09:00 - 18:00</p>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-envelope"></i>
+                    <h3>E-posta Adresimiz</h3>
+                    <p><a href="mailto:fc25coinsmarket@gmail.com">fc25coinsmarket@gmail.com</a></p>
+                    <p>Tüm sorularınız için bize yazın.</p>
+                </div>
+                <div class="contact-item">
+                    <i class="fab fa-whatsapp"></i>
+                    <h3>WhatsApp Destek</h3>
+                    <p>En hızlı iletişim için:</p>
+                    <a href="https://wa.me/905306301992?text=Merhaba,%20FC25%20hesapları%20hakkında%20bilgi%20almak%20istiyorum." target="_blank" class="whatsapp-button-inner">
+                        <i class="fab fa-whatsapp"></i> WhatsApp'tan Yazın
+                    </a>
+                </div>
+                <div class="contact-item">
+                    <i class="fab fa-discord"></i>
+                    <h3>Discord Sunucumuz</h3>
+                    <p>Discord: FC25Pro#1234</p>
+                    <p><a href="[Discord_Davet_Linkiniz]" target="_blank">Sunucumuza Katılın</a></p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2025 FC26 Coin Store. Tüm Hakları Saklıdır.</p>
+        <p>Bu site bağımsız bir oluşumdur ve EA Sports/Electronic Arts ile doğrudan ilişkili değildir.</p>
+    </footer>
+
+    <a href="https://wa.me/905306301992" class="whatsapp-button" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+</body>
+</html>
